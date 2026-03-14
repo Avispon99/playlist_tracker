@@ -150,19 +150,20 @@ else:
     for key, value in miss.items():
          print(key,'['+value[0]+'] => ['+value[1]+']')
 
-    print('Saving file before updating..\n')
-
-    enter = input('1 - Save lost | 2 - Backup save2.csv | 3 - (or other key) - Both: ')
+    print('\nSaving file before updating..\n')
+    
+    enter = input('1 - Save lost | 2 - Backup save2.csv | 3 - Both | Other key - Exit : ')
     if enter == '1':
         lost()
     elif enter == '2':
         save(backup=True)
-    else:
-        print("Saving missing list..\n")
+    elif enter == '3':
+        print("\nSaving missing list..\n")
         lost()
-        print("Saving save\n")
+        print("\nSaving backup..\n")
         save(backup=True)
-
+    else: pass
+    
     #Finally save2.csv must be overwritten automatically by temp2.csv in order to update it for the next checking
     save()
 
